@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #0d1220; color: #e8ecf6; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 10px 22px; background: #131a2e; border-bottom: 3px solid #4cc9f0; }
+.brand { font-size: 30px; font-weight: 800; letter-spacing: .5px; }
+.brand .logo { color: #ffd166; }
+.brand small { display: block; font-size: 13px; font-weight: 500; color: #9fb3d9; }
+nav button { background: #1c2745; color: #cfe0ff; border: 1px solid #33477c; border-radius: 8px; padding: 9px 14px; margin-left: 6px; font-size: 15px; cursor: pointer; }
+nav button.on { background: #4cc9f0; color: #08111f; font-weight: 700; }
+main { padding: 14px 22px; max-width: 1280px; margin: 0 auto; }
+.screen { display: none; } .screen.on { display: block; }
+h2 { margin: 4px 0 6px; font-size: 26px; } h3 { margin: 8px 0; }
+.sub { color: #9fb3d9; margin: 4px 0 10px; }
+.seedbar { display: flex; gap: 34px; align-items: center; background: #16203c; border: 2px solid #ffd166; border-radius: 12px; padding: 8px 18px; margin-bottom: 10px; }
+.seedbar span { font-size: 15px; color: #9fb3d9; white-space: nowrap; }
+.seedbar b { font-size: 48px; color: #ffd166; font-family: Consolas, monospace; letter-spacing: 1px; vertical-align: middle; }
+.seedbar .rule { white-space: normal; font-size: 14px; line-height: 1.35; }
+.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; font-size: 15px; }
+.controls select, .controls input { background: #1c2745; color: #fff; border: 1px solid #33477c; border-radius: 6px; padding: 7px; font-size: 15px; }
+.controls button { background: #ffd166; color: #1a1405; border: 0; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-size: 15px; }
+.pill { background: #1c2745; border: 1px solid #33477c; border-radius: 999px; padding: 6px 12px; }
+.stage { display: grid; grid-template-columns: 1fr 340px 1fr; gap: 14px; margin-bottom: 12px; }
+.botcard { background: #16203c; border-radius: 14px; padding: 14px 18px; border-top: 8px solid #888; }
+.botcard.winner { outline: 3px solid #b8f135; }
+.botcard .seat { color: #9fb3d9; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+.botcard .name { font-size: 34px; font-weight: 800; }
+.botcard .strat { color: #b9c8e8; font-size: 14px; min-height: 34px; }
+.botcard .bid { font-size: 52px; font-weight: 800; font-family: Consolas, monospace; }
+.botcard .bid small { font-size: 15px; color: #9fb3d9; }
+.meter { height: 14px; background: #0d1220; border-radius: 7px; overflow: hidden; margin: 6px 0; }
+.meter i { display: block; height: 100%; background: #4cc9f0; }
+.stats { display: flex; gap: 18px; font-size: 17px; } .stats b { font-size: 24px; }
+.ordercard { background: #241a3d; border: 2px dashed #b388ff; border-radius: 14px; text-align: center; padding: 12px; }
+.ordercard .big { font-size: 44px; font-weight: 800; }
+.ordercard .lbl { color: #cdbcf5; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+.strip { display: flex; gap: 3px; margin-bottom: 10px; }
+.strip i { flex: 1; height: 22px; border-radius: 4px; background: #22315c; font-style: normal; font-size: 11px; text-align: center; line-height: 22px; color: #8fa6d4; }
+.strip i.done-a { background: #ff7847; color: #160a04; font-weight: 700; }
+.strip i.done-b { background: #4cc9f0; color: #04121c; font-weight: 700; }
+.strip i.done-none { background: #3a4566; }
+.strip i.now { outline: 3px solid #ffd166; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; background: #121a30; border-radius: 10px; overflow: hidden; }
+th { background: #1e2b52; text-align: left; padding: 8px 10px; }
+td { padding: 7px 10px; border-top: 1px solid #22315c; }
+tr.now td { background: #2a2145; font-weight: 700; }
+.whybox { background: #14261c; border-left: 6px solid #b8f135; border-radius: 8px; padding: 12px 16px; font-size: 18px; margin-bottom: 10px; }
+.devstrip { margin-top: 12px; background: #16203c; border-radius: 10px; padding: 10px 16px; font-size: 15px; }
+.devstrip code { color: #ffd166; font-family: Consolas, monospace; }
+.devgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+pre { background: #0a0f1d; border: 1px solid #22315c; border-radius: 10px; padding: 14px; font-size: 14px; overflow: auto; }
+textarea { width: 100%; background: #0a0f1d; color: #d7e6c3; border: 1px solid #22315c; border-radius: 10px; padding: 10px; font-family: Consolas, monospace; font-size: 12px; }
+footer { text-align: center; color: #7286ad; padding: 10px; font-size: 13px; }
+input[type=range] { width: 220px; }

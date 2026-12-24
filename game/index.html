@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">◆</span> BotArena
+    <small>sealed-bid delivery duels · deterministic replay</small></div>
+  <nav id="tabs">
+    <button data-screen="arena" class="on">Arena / live duel</button>
+    <button data-screen="replay">Replay</button>
+    <button data-screen="league">Leaderboard</button>
+    <button data-screen="compare">Version comparison</button>
+    <button data-screen="dev">Developer</button>
+  </nav>
+</header>
+
+<main>
+<section id="screen-arena" class="screen on">
+  <div class="seedbar"><span>SEED <b id="arena-seed">—</b></span>
+    <span>LOG HASH <b id="arena-hash">—</b></span>
+    <span class="rule">30 orders · size 1–5 · ceiling 8–28 · cost 3/unit · start 24 capacity · lowest valid bid wins · tie → seat A · played twice, seats swapped</span></div>
+  <div class="controls">
+    <label>Bot X <select id="sel-x"></select></label>
+    <label>Bot Y <select id="sel-y"></select></label>
+    <label>Seed <input id="inp-seed" value="arena-42" size="10"></label>
+    <button id="btn-new">New duel</button>
+    <button id="btn-play">▶ Play</button>
+    <button id="btn-back">⏮ Step back</button>
+    <button id="btn-fwd">Step forward ⏭</button>
+    <span id="arena-progress" class="pill"></span>
+  </div>
+  <div id="arena-stage"></div>
+  <div id="arena-strip" class="strip"></div>
+  <div id="arena-rows"></div>
+</section>
+
+<section id="screen-replay" class="screen">
+  <div class="seedbar"><span>SEED <b id="replay-seed">—</b></span>
+    <span>LOG HASH <b id="replay-hash">—</b></span>
+    <span class="rule">Same seed + same bots = exactly the same duel log. Step every order and read why it was won or lost.</span></div>
+  <div class="controls">
+    <label>Bot X <select id="rep-x"></select></label>
+    <label>Bot Y <select id="rep-y"></select></label>
+    <label>Seed <input id="rep-seed" value="arena-42" size="10"></label>
+    <button id="btn-replay-open">Open replay from seed</button>
+    <button id="btn-rep-back">⏮ Back</button>
+    <button id="btn-rep-fwd">Forward ⏭</button>
+    <input id="rep-slider" type="range" min="0" max="60" value="0">
+    <span id="replay-progress" class="pill"></span>
+  </div>
+  <div id="replay-stage"></div>
+  <div id="replay-why" class="whybox"></div>
+  <div id="replay-rows"></div>
+</section>
+
+<section id="screen-league" class="screen">
+  <h2>Leaderboard — round-robin of all built-in bots</h2>
+  <p class="sub" id="league-method"></p>
+  <div id="league-table"></div>
+  <div class="devstrip" id="league-devstrip"></div>
+</section>
+
+<section id="screen-compare" class="screen">
+  <h2>Version comparison — same opponents, same seeds</h2>
+  <div class="controls">
+    <label>Version X <select id="cmp-x"></select></label>
+    <label>Version Y <select id="cmp-y"></select></label>
+    <button id="btn-compare">Run comparison</button>
+    <span class="pill" id="compare-method"></span>
+  </div>
+  <div id="compare-out"></div>
+</section>
+
+<section id="screen-dev" class="screen">
+  <h2>Developer page — bot interface, log export / import</h2>
+  <div class="devgrid">
+    <div>
+      <h3>The bot interface</h3>
+      <pre id="dev-interface"></pre>
+      <p class="sub">bid(state) returns one hidden integer bid, or null to pass.
+      A bid is valid only above cost (3 × size), not above the ceiling, with
+      enough capacity left. Bots are deterministic: no clocks, no network.</p>
+    </div>
+    <div>
+      <h3>Export / import a full duel log (JSON)</h3>
+      <div class="controls">
+        <button id="btn-export">Export current duel log</button>
+        <button id="btn-download">Download .json</button>
+        <button id="btn-import">Import &amp; open in replay</button>
+        <span id="dev-status" class="pill"></span>
+      </div>
+      <textarea id="dev-json" rows="18" spellcheck="false"
+        placeholder="Export fills this box. Paste a duel log here and import it — the hash is re-checked before replay."></textarea>
+    </div>
+  </div>
+</section>
+</main>
+<footer>BotArena runs fully offline from these static files. No network, no sign-in, no real money — points only.</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
